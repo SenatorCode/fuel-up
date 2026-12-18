@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* --- BACKGROUNDS --- */
+  --color-bg-base: #121212;        /* Main app background - every screen */
+  --color-bg-surface: #1E1E1E;     /* Cards, sheets, modals */
+  --color-bg-surface-high: #2A2A2A; /* Inputs, inner cards, elevated elements */
+
+  /* --- BRAND ACCENT --- */
+  --color-accent: #0066FF;         /* CTAs, active states, links, focus rings */
+
+  /* --- STATUS COLOURS (fuel queue & system states) --- */
+  --color-status-available: #00E676;  /* Green: station flowing, success */
+  --color-status-warning: #FFB300;    /* Amber: medium queue, warnings */
+  --color-status-chaos: #FF3D00;      /* Red: long queue, errors, expiring timer */
+
+  /* --- TEXT --- */
+  --color-text-primary: #FFFFFF;      /* All main readable text */
+  --color-text-secondary: #A0A0A0;    /* Subtitles, captions, timestamps */
+
+  /* --- BORDERS & DIVIDERS --- */
+  --color-border: #2E2E2E;           /* Subtle separators between cards */
+  --color-bg-backdrop: #0A0A0A;      /* Behind the phone-width column on desktop */
+
+  /* --- FONT --- */
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* --- BORDER RADIUS --- */
+  --radius-card: 12px;     /* Cards and modals */
+  --radius-input: 12px;    /* Input fields */
+  --radius-pill: 9999px;   /* Buttons and badges */
+  --radius-sheet: 24px;    /* Bottom sheet top corners */
+}
+
+/* Hide scrollbars but keep scrolling (Tailwind v4 has no built-in utility) */
+@utility scrollbar-hide {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Top padding that respects the phone notch / status bar */
+@utility pt-safe {
+  padding-top: calc(env(safe-area-inset-top) + 1rem);
+}
+
+/* Bottom padding so scrolling content clears the fixed bottom nav (4rem + home indicator) */
+@utility pb-nav {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+/* Apply base dark background globally */
+body {
+  background-color: var(--color-bg-backdrop);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  /* Prevent horizontal scroll on mobile */
+  overflow-x: hidden;
+  /* Stops the rubber-band "pull to refresh" bounce from revealing the backdrop */
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Mobile polish: no grey flash on tap, and no 300ms double-tap-zoom delay on controls */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a,
+input {
+  touch-action: manipulation;
+}
+
+/* Visible keyboard focus for accessibility (mouse/touch users won't see it) */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Respect users who ask their OS for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

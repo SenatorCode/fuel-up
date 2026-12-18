@@ -1,0 +1,35 @@
+export const mockTickets = [
+  {
+    id: "ticket-001",
+    ticket_ref: "FUEL-2024-LG-4892",
+    station_name: "NNPC Yaba",
+    fuel_type: "PMS (Petrol)",
+    volume_litres: 20.00,
+    amount_paid: 17340.00,
+    status: "ACTIVE",          // ACTIVE | USED | EXPIRED
+    expires_at: "2025-03-04T12:00:00Z",
+    created_at: "2025-03-04T10:00:00Z",
+  },
+  {
+    id: "ticket-002",
+    ticket_ref: "FUEL-2024-LG-4891",
+    station_name: "Shell Premium Center",
+    fuel_type: "V-Power Nitro+",
+    volume_litres: 45.5,
+    amount_paid: 52000.00,
+    status: "ACTIVE",
+    expires_at: "2025-03-04T13:00:00Z",
+    created_at: "2025-03-04T11:00:00Z",
+  },
+  {
+    id: "ticket-003",
+    ticket_ref: "FUEL-2024-LG-4880",
+    station_name: "TotalEnergies Lekki",
+    fuel_type: "PMS (Petrol)",
+    volume_litres: 10.00,
+    amount_paid: 9000.00,
+    status: "EXPIRED",
+    expires_at: "2025-03-03T10:00:00Z",
+    created_at: "2025-03-03T08:00:00Z",
+  },
+];
